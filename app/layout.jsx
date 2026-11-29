@@ -1,24 +1,23 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import SiteChrome from "./components/SiteChrome";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const metadata = {
+  title: "Abdul Hadi B.P. | Senior Software Engineer",
+  description:
+    "Abdul Hadi B.P. builds web and mobile products. Senior Software Engineer at Riskcovry and independent builder of Ozbry.",
+  openGraph: {
+    type: "website",
+    title: "Abdul Hadi B.P. | Senior Software Engineer",
+    description: "Selected work across SaaS, insurance engineering, and mobile.",
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body><SiteChrome>{children}</SiteChrome></body>
     </html>
   );
 }
